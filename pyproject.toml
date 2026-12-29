@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "ecdsa>=0.19.1",
-    "ledgerwallet>=0.1.4",
+    "ledgerwallet==0.1.4",
     "protobuf>=6.30.2",
     "pygithub>=2.6.1",
     "requests>=2.32.3",

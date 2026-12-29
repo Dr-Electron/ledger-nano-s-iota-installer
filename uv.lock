@@ -198,7 +198,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "ecdsa", specifier = ">=0.19.1" },
-    { name = "ledgerwallet", specifier = ">=0.1.4" },
+    { name = "ledgerwallet", specifier = "==0.1.4" },
     { name = "protobuf", specifier = ">=6.30.2" },
     { name = "pygithub", specifier = ">=2.6.1" },
     { name = "requests", specifier = ">=2.32.3" },
