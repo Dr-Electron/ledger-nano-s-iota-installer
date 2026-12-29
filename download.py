@@ -64,6 +64,27 @@ def unpack(filename: str):
         tar.extractall(filter='fully_trusted')
 
 
+def print_required_space(manifest_path: str):
+    """
+    Prints how much space the app needs on the device.
+    Args:
+        manifest_path (str): The path to the app manifest JSON (e.g. nanos/app_nanos.json).
+    """
+    import contextlib
+    import math
+    import os
+    from intelhex import IntelHex
+    from ledgerwallet.manifest import AppManifest
+
+    with contextlib.chdir(os.path.dirname(manifest_path) or '.'):
+        manifest = AppManifest(os.path.basename(manifest_path))
+        hex_data = IntelHex(manifest.get_binary())
+        raw = hex_data.maxaddr() - hex_data.minaddr() + 1 + len(manifest.serialize_parameters())
+
+    # The app is stored on the device in 4 KiB blocks
+    aligned_kib = math.ceil(raw / 4096) * 4
+    print(f"The app requires at least {aligned_kib} KB of free space. You can check the remaining free space on your device with: uv run ledgerctl meminfo")
+
 def main():
     file_name = 'nanos.tar.gz'
     url, hash = get_asset_info('ledger-app-iota-v0.9.2', file_name)
@@ -75,6 +96,7 @@ def main():
         return -1
 
     unpack(file_name)
+    print_required_space('nanos/app_nanos.json')
 
 if __name__ == "__main__":
     main()

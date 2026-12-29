@@ -21,4 +21,12 @@ uv run ledgerctl install -f app_nanos.json
 ```
 5. Follow the instructions on your Ledger Nano S device to complete the installation.
 
-**Note:** If the installation fails and you see an error 5103 somewhere it is probably related to not having enough space on your Ledger Nano S device. You can try to remove some apps from your Ledger Nano S device to free up space. Afterwards, you can try to run the last command again.
+**Note:** If the installation fails and you see an error 5103 somewhere it is probably related to not having enough space on your Ledger Nano S device. You can check the free space on your device at any time with `uv run ledgerctl meminfo` or in the `Ledger Wallet` Software. You can try to remove some apps from your Ledger Nano S device to free up space. Afterwards, you can try to run the last command again.
+
+## Deleting the IOTA App
+
+The `Ledger Wallet` Software won't see the IOTA app so if you ever want to uninstall the app use:
+
+```bash
+uv run ledgerctl delete IOTA
+```
